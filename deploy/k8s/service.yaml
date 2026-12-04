@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: appscreen
+spec:
+  # Reachable at http://wolke:30090, like the other LAN apps on this cluster.
+  # Keep the port stable: browsers store projects per origin (host + port),
+  # so a new port means starting with an empty project list.
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: appscreen
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30090

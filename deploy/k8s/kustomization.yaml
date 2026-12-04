@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: appscreen
+
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+
+labels:
+  - pairs:
+      app.kubernetes.io/name: appscreen
+      app.kubernetes.io/part-of: appscreen
+    includeSelectors: false
+
+images:
+  - name: ghcr.io/its-really-me/appscreen
+    # Short commit SHA of fork main, built by .github/workflows/docker-publish.yml
+    newTag: a951643
